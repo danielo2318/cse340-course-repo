@@ -22,7 +22,9 @@ import { showOrganizationsPage,
 import { testErrorPage } from './controllers/errors.js';
 import { showNewProjectForm,
          processNewProjectForm,
-         projectValidation
+         projectValidation,
+         showEditProjectForm,
+         processEditProjectForm
        } from './controllers/projects.js';
 // 💡 Combinados limpiamente en una sola línea y removido el duplicado
 import { showProjectsPage, showProjectDetailsPage } from './controllers/projects.js';
@@ -64,5 +66,9 @@ router.post('/new-project', projectValidation, processNewProjectForm);
 // Routes to handle the assign categories to project form
 router.get('/assign-categories/:projectId', showAssignCategoriesForm);
 router.post('/assign-categories/:projectId', processAssignCategoriesForm);
+// Ruta GET para mostrar el formulario de edición
+router.get('/edit-project/:id', showEditProjectForm);
+// Ruta POST para recibir los datos del formulario y actualizar
+router.post('/edit-project/:id', processEditProjectForm);
 
 export default router;
