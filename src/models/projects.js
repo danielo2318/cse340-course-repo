@@ -1,5 +1,6 @@
 import db from './db.js';
 
+
 const getAllProjects = async () => {
     // La consulta incluye un JOIN para traer el nombre del patrocinador directamente
     const query = `
@@ -103,12 +104,35 @@ const createProject = async (title, description, location, date, organizationId)
     return result.rows[0].project_id;
 };
 
+const updateProject = async (projectId, title, description, location, projectDate, organizationId) => {
+    const query = `
+        UPDATE service_project 
+        SET title = $1, 
+            description = $2, 
+            location = $3, 
+            project_date = $4, 
+            organization_id = $5 
+        WHERE project_id = $6 
+        RETURNING *;
+    `;
+    
+    const values = [title, description, location, projectDate, organizationId, projectId];
+    const result = await db.query(query, values);
+    
+    if (result.rows.length === 0) {
+        throw new Error(`Project with ID ${projectId} not found.`);
+    }
+    
+    return result.rows[0];
+};
+
 // Export the model functions
 export { 
   getAllProjects, 
   getProjectsByOrganizationId, 
   getUpcomingProjects, 
   getProjectDetails,
-  createProject
+  createProject,
+  updateProject
 };
 // Export the model functions

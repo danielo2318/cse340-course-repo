@@ -102,15 +102,24 @@
         </p>
     </div>
     
-    <p style="margin-top: 25px;">
+   <p style="margin-top: 25px;">
+        <a href="/edit-project/<%= project.project_id %>" class="btn">
+            Edit Project
+        </a>
+    </p>
+
+    <!-- 🏷️ Enlace existente para Editar Categorías -->
+    <p style="margin-top: 15px;">
         <a href="/assign-categories/<%= project.project_id %>" class="btn">
             Edit Categories
         </a>
     </p>
 
- 
+    <!-- 🔙 Botón para regresar -->
     <p style="margin-top: 15px;">
-        <a href="/projects" class="btn">Back to Upcoming Projects</a>
+        <a href="/projects" class="btn">
+            Back to Upcoming Projects
+        </a>
     </p>
 </main>
 

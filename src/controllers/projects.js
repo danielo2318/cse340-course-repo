@@ -59,9 +59,10 @@ export { showProjectsPage, showProjectDetailsPage }; */
 
 import { body, validationResult } from 'express-validator'; // 👈 Importamos express-validator
 import { 
-    getUpcomingProjects,
-    getProjectDetails,
-    createProject 
+        getUpcomingProjects,
+        getProjectDetails,
+        createProject,
+        updateProject    
 } from '../models/projects.js';
 import { getCategoriesByProject } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
@@ -178,11 +179,46 @@ const processNewProjectForm = async (req, res) => {
     }
 };
 
-// 🌟 REQUERIMIENTO: Agregamos projectValidation a los exports del módulo
+//mostrar el formulario de edicion del proyecto
+const showEditProjectForm = async (req, res) => {
+    try {
+        const projectId = req.params.id;
+        const project = await getProjectDetails(projectId);
+        const organizations = await getAllOrganizations();
+
+        res.render('edit-project', { 
+            title: 'Edit Project', // 👈 ¡Añade esta línea aquí!
+            project, 
+            organizations 
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).send('Error loading edit project form');
+    }
+};
+//procesar la actualizacion del proyecto
+const processEditProjectForm = async (req, res) => {
+    try {
+        const projectId = req.params.id;
+        const { title, description, location, project_date, organization_id } = req.body;
+
+        await updateProject(projectId, title, description, location, project_date, organization_id);
+
+        // Redirige a la página de detalles del proyecto actualizado
+        res.redirect(`/project/${projectId}`);
+    } catch (error) {
+        console.error(error);
+        res.status(500).send('Error updating project');
+    }
+};
+
+
 export { 
     showProjectsPage,
     showProjectDetailsPage,
     showNewProjectForm,
     processNewProjectForm,
-    projectValidation
+    projectValidation,
+    showEditProjectForm,
+    processEditProjectForm
 };
