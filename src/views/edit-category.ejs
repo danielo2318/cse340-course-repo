@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<main>
+    <h1><%= title %></h1>
+
+    <% if (error) { %>
+        <p style="color: red; font-weight: bold;"><%= error %></p>
+    <% } %>
+
+    <form action="/edit-category/<%= category.category_id %>" method="POST">
+        <label for="category_name">Category Name:</label>
+        <input 
+            type="text" 
+            id="category_name" 
+            name="category_name" 
+            value="<%= category.name %>" 
+            required 
+            maxlength="100"
+        >
+        
+        <button type="submit">Update Category</button>
+    </form>
+</main>
+
+<%- include('partials/footer') %>

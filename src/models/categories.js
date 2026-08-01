@@ -108,10 +108,38 @@ const updateCategoryAssignments = async (projectId, categoryIds) => {
     }
 };
 
+
+const insertCategory = async (name) => {
+    const query = `
+        INSERT INTO public.project_category (name) 
+        VALUES ($1) 
+        RETURNING *;
+    `;
+    const result = await db.query(query, [name]);
+    return result.rows[0];
+};
+
+/**
+ * Actualiza una categoría existente
+ */
+const updateCategory = async (categoryId, name) => {
+    const query = `
+        UPDATE public.project_category 
+        SET name = $1 
+        WHERE category_id = $2 
+        RETURNING *;
+    `;
+    const result = await db.query(query, [name, categoryId]);
+    return result.rows[0];
+};
+
+
 export { 
     getAllCategories, 
     getCategoryById, 
     getProjectsByCategory, 
     getCategoriesByProject,
     updateCategoryAssignments,
+    insertCategory,
+    updateCategory
 };

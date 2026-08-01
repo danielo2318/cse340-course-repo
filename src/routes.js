@@ -32,7 +32,11 @@ import { showProjectsPage, showProjectDetailsPage } from './controllers/projects
 import { showCategoriesPage,
          showCategoryDetailsPage,
          showAssignCategoriesForm, 
-         processAssignCategoriesForm 
+         processAssignCategoriesForm,
+         showNewCategoryForm,
+         processNewCategoryForm,
+         showEditCategoryForm,
+         processEditCategoryForm 
         } from './controllers/categories.js';
 
 const router = express.Router();
@@ -70,5 +74,16 @@ router.post('/assign-categories/:projectId', processAssignCategoriesForm);
 router.get('/edit-project/:id', showEditProjectForm);
 // Ruta POST para recibir los datos del formulario y actualizar
 router.post('/edit-project/:id', processEditProjectForm);
+
+
+
+
+// Rutas para Crear Categoría
+router.get('/new-category', showNewCategoryForm);
+router.post('/new-category', processNewCategoryForm);
+
+// Rutas para Editar Categoría
+router.get('/edit-category/:id', showEditCategoryForm);
+router.post('/edit-category/:id', processEditCategoryForm);
 
 export default router;
