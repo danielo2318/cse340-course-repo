@@ -81,9 +81,37 @@ const getCategoriesByProject = async (project_id) => {
     return result.rows;
 };
 
+const assignCategoryToProject = async (projectId, categoryId) => {
+    const query = `
+        INSERT INTO public.project_category_mapping (category_id, project_id)
+        VALUES ($1, $2);
+    `;
+    await db.query(query, [categoryId, projectId]);
+};
+
+/**
+ * 6. Actualiza las asignaciones de categorías para un proyecto
+ */
+const updateCategoryAssignments = async (projectId, categoryIds) => {
+    // Primero, eliminamos las asignaciones existentes en la tabla correcta
+    const deleteQuery = `
+        DELETE FROM public.project_category_mapping
+        WHERE project_id = $1;
+    `;
+    await db.query(deleteQuery, [projectId]);
+
+    // Luego, añadimos las nuevas asignaciones seleccionadas
+    for (const categoryId of categoryIds) {
+        if (categoryId) {
+            await assignCategoryToProject(projectId, categoryId);
+        }
+    }
+};
+
 export { 
     getAllCategories, 
     getCategoryById, 
     getProjectsByCategory, 
-    getCategoriesByProject 
+    getCategoriesByProject,
+    updateCategoryAssignments,
 };

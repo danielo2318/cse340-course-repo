@@ -11,14 +11,27 @@ import { showProjectsPage, showProjectDetailsPage } from './controllers/projects
 
 import express from 'express';
 import { showHomePage } from './controllers/index.js';
-import { showOrganizationsPage, showOrganizationDetailsPage } from './controllers/organizations.js';
-import { showCategoriesPage } from './controllers/categories.js';
+import { showOrganizationsPage,
+         showOrganizationDetailsPage,
+         showNewOrganizationForm,
+         processNewOrganizationForm,
+         organizationValidation,
+         showEditOrganizationForm,
+         processEditOrganizationForm
+          } from './controllers/organizations.js';
 import { testErrorPage } from './controllers/errors.js';
-
+import { showNewProjectForm,
+         processNewProjectForm,
+         projectValidation
+       } from './controllers/projects.js';
 // 💡 Combinados limpiamente en una sola línea y removido el duplicado
 import { showProjectsPage, showProjectDetailsPage } from './controllers/projects.js';
 //last import
-import { showCategoryDetailsPage } from './controllers/categories.js';
+import { showCategoriesPage,
+         showCategoryDetailsPage,
+         showAssignCategoriesForm, 
+         processAssignCategoriesForm 
+        } from './controllers/categories.js';
 
 const router = express.Router();
 
@@ -33,7 +46,23 @@ router.get('/test-error', testErrorPage);
 // Route for organization details page
 router.get('/organization/:id', showOrganizationDetailsPage);
 router.get('/project/:id', showProjectDetailsPage);
+// Route for new organization page
+router.get('/new-organization', showNewOrganizationForm);
 //last route 
 router.get('/category/:id', showCategoryDetailsPage);
+// Route to display the edit organization form
+router.get('/edit-organization/:id', showEditOrganizationForm);
+// Route for new project page
+router.get('/new-project', showNewProjectForm);
+
+// Route to handle new organization form submission
+router.post('/new-organization', organizationValidation, processNewOrganizationForm);
+// Route to handle the edit organization form submission
+router.post('/edit-organization/:id', organizationValidation, processEditOrganizationForm);
+// Route to handle new project form submission
+router.post('/new-project', projectValidation, processNewProjectForm);
+// Routes to handle the assign categories to project form
+router.get('/assign-categories/:projectId', showAssignCategoriesForm);
+router.post('/assign-categories/:projectId', processAssignCategoriesForm);
 
 export default router;

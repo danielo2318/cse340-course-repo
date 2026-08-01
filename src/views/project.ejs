@@ -19,12 +19,64 @@
 
 <%- include('partials/footer') %> -->
 
+<!-- <%- include('partials/header') %>
+
+<main class="container">
+    <h1><%= project.title %></h1> -->
+
+    <!-- 🔗 REQUERIMIENTO: Mostrar las etiquetas de las categorías del proyecto -->
+    <!-- <% if (categories && categories.length > 0) { %>
+        <div class="project-tags" style="margin-bottom: 20px;">
+            <strong style="margin-right: 5px;">Categories:</strong>
+            <% categories.forEach(cat => { %> -->
+                <!-- Cada tag es un enlace dinámico a su respectiva categoría -->
+                <!-- <a href="/category/<%= cat.category_id %>" style="display: inline-block; background: #e2e8f0; color: #4a5568; padding: 3px 10px; margin-right: 8px; border-radius: 4px; font-size: 0.9rem; text-decoration: none; font-weight: 500;">
+                    #<%= cat.name %>
+                </a>
+            <% }) %>
+        </div>
+    <% } %>
+    
+    <p class="lead"><%= project.description %></p>
+    
+    <div class="project-details"> -->
+        <!-- Convertimos la fecha a un formato legible en caso de que venga como objeto de base de datos -->
+        <!-- <p><strong>Date:</strong> <%= new Date(project.date).toLocaleDateString() %></p>
+        <p><strong>Location:</strong> <%= project.location %></p>
+        <p><strong>Partner Organization:</strong> 
+            <a href="/organization/<%= project.organization_id %>">
+                <%= project.organization_name %>
+            </a>
+        </p>
+    </div>
+    
+    <p><a href="/projects" class="btn">Back to Upcoming Projects</a></p>
+</main>
+
+<%- include('partials/footer') %> -->
+
 <%- include('partials/header') %>
 
 <main class="container">
+    
+    <!-- Bloque dinámico para pintar los mensajes Flash en pantalla -->
+    <div class="flash-messages-container" style="margin: 15px 0; text-align: left;">
+        <% if (locals.messages && messages.success && messages.success.length > 0) { %>
+            <div class="alert alert-success" style="background-color: #d4edda; color: #155724; padding: 12px; border-radius: 4px; border: 1px solid #c3e6cb; font-weight: bold; margin-bottom: 15px;"> 
+                <%= messages.success %>
+            </div>
+        <% } %>
+
+        <% if (locals.messages && messages.error && messages.error.length > 0) { %>
+            <div class="alert alert-danger" style="background-color: #f8d7da; color: #721c24; padding: 12px; border-radius: 4px; border: 1px solid #f5c6cb; font-weight: bold; margin-bottom: 15px;">
+                <%= messages.error %>
+            </div>
+        <% } %>
+    </div>
+
     <h1><%= project.title %></h1>
 
-    <!-- 🔗 REQUERIMIENTO: Mostrar las etiquetas de las categorías del proyecto -->
+    <!-- Mostrar las etiquetas de las categorías del proyecto -->
     <% if (categories && categories.length > 0) { %>
         <div class="project-tags" style="margin-bottom: 20px;">
             <strong style="margin-right: 5px;">Categories:</strong>
@@ -50,7 +102,16 @@
         </p>
     </div>
     
-    <p><a href="/projects" class="btn">Back to Upcoming Projects</a></p>
+    <p style="margin-top: 25px;">
+        <a href="/assign-categories/<%= project.project_id %>" class="btn">
+            Edit Categories
+        </a>
+    </p>
+
+ 
+    <p style="margin-top: 15px;">
+        <a href="/projects" class="btn">Back to Upcoming Projects</a>
+    </p>
 </main>
 
 <%- include('partials/footer') %>
