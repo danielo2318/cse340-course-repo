@@ -32,9 +32,19 @@
                     <a href="/category/<%= category.category_id %>">
                         <%= category.name %>
                     </a>
+                    
+                    <!-- ✏️ Añadido: Enlace discreto para editar al lado del nombre -->
+                    <span style="margin-left: 15px; font-size: 0.9em;">
+                        [<a href="/edit-category/<%= category.category_id %>" style="color: #666; text-decoration: none;">Edit</a>]
+                    </span>
                 </li>
             <% }); %>
         </ul>
+
+        <!-- ➕ Añadido: Enlace inferior para crear una nueva categoría -->
+        <p style="margin-top: 25px;">
+            <a href="/new-category">+ Add a new category</a>
+        </p>
     </main>
 
 <%- include('partials/footer') %>

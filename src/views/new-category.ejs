@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<main>
+    <h1><%= title %></h1>
+
+    <!-- Muestra el error de validación del servidor si existe -->
+    <% if (error) { %>
+        <p style="color: red; font-weight: bold;"><%= error %></p>
+    <% } %>
+
+    <form action="/new-category" method="POST">
+        <label for="category_name">Category Name:</label>
+        <input 
+            type="text" 
+            id="category_name" 
+            name="category_name" 
+            value="<%= categoryName %>" 
+            required 
+            maxlength="100" 
+        >
+        
+        <button type="submit">Create Category</button>
+    </form>
+</main>
+
+<%- include('partials/footer') %>
