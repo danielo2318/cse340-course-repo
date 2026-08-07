@@ -59,11 +59,28 @@ app.use((req, res, next) => {
 });
 
 // Middleware to make NODE_ENV available to all templates
-app.use((req, res, next) => {
+/* app.use((req, res, next) => {
+    res.locals.isLoggedIn = false;
+    if (req.session && req.session.user) {
+        res.locals.isLoggedIn = true;
+    }
+
     res.locals.NODE_ENV = NODE_ENV;
     next();
-});
+}); */
 
+app.use((req, res, next) => {
+    res.locals.isLoggedIn = false;
+    if (req.session && req.session.user) {
+        res.locals.isLoggedIn = true;
+    }
+
+    // Pone el objeto de usuario completo (con role_name) a disposición de EJS
+    res.locals.user = req.session.user || null;
+
+    res.locals.NODE_ENV = process.env.NODE_ENV;
+    next();
+});
 
 
 // Use the imported router to handle routes
