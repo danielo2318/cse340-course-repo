@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import { createUser,
-         authenticateUser
+         authenticateUser,
+         getAllUsers
        } from '../models/users.js';
 
 const showUserRegistrationForm = (req, res) => {
@@ -109,6 +110,18 @@ const requireRole = (role) => {
     };
 };
 
+const showUsersPage = async (req, res, next) => {
+    try {
+        const users = await getAllUsers();
+        res.render('users', {
+            title: 'User Management',
+            users
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
 export { showUserRegistrationForm,
          processUserRegistrationForm,
          showLoginForm,
@@ -116,5 +129,6 @@ export { showUserRegistrationForm,
          processLogout,
          requireLogin,
          showDashboard,
-         requireRole
+         requireRole,
+         showUsersPage
         };

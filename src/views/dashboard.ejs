@@ -7,6 +7,16 @@
     <p>Name: <%= name %></p>
     <p>Username: <%= email %></p>
 
+    <%# 🔒 Sección exclusiva para administradores %>
+    <% if (user && user.role_name === 'admin') { %>
+        <section class="admin-panel" style="margin-top: 25px; padding: 15px; border: 1px solid #ccc; background-color: #f9f9f9; border-radius: 5px;">
+            <h3>Admin Tools</h3>
+            <p>
+                <a href="/users" class="btn">Manage Registered Users</a>
+            </p>
+        </section>
+    <% } %>
+
 </main>
 
 <%- include('partials/footer') %>

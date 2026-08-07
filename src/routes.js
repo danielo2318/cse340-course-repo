@@ -34,7 +34,8 @@ import { showUserRegistrationForm,
          processLogout,
          showDashboard, 
          requireLogin,
-         requireRole
+         requireRole,
+         showUsersPage
        } from './controllers/users.js'; 
 const router = express.Router();
 
@@ -102,4 +103,9 @@ router.post('/new-category', requireRole('admin'), processNewCategoryForm);
 
 router.get('/edit-category/:id', requireRole('admin'), showEditCategoryForm);
 router.post('/edit-category/:id', requireRole('admin'), processEditCategoryForm);
+
+//Ruta para listar usuarios (Solo Administradores)
+router.get('/users', requireLogin, requireRole('admin'), showUsersPage);
+
+
 export default router;
