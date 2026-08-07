@@ -38,7 +38,12 @@ import { showCategoriesPage,
          showEditCategoryForm,
          processEditCategoryForm 
         } from './controllers/categories.js';
-
+import { showUserRegistrationForm, 
+         processUserRegistrationForm,
+         showLoginForm,
+         processLoginForm,
+         processLogout
+       } from './controllers/users.js'; 
 const router = express.Router();
 
 router.get('/', showHomePage);
@@ -85,5 +90,13 @@ router.post('/new-category', processNewCategoryForm);
 // Rutas para Editar Categoría
 router.get('/edit-category/:id', showEditCategoryForm);
 router.post('/edit-category/:id', processEditCategoryForm);
+
+// User registration routes
+router.get('/register', showUserRegistrationForm);
+router.post('/register', processUserRegistrationForm);
+// User login routes
+router.get('/login', showLoginForm);
+router.post('/login', processLoginForm);
+router.get('/logout', processLogout);
 
 export default router;
