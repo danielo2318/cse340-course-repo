@@ -1,22 +1,3 @@
-<!-- <%- include('partials/header') %>
-
-    <main>
-        <h1>
-            <%= title %>
-        </h1>
-        <p>Upcoming Service Projects</p>
-        
-        <ul>
-            <% categories.forEach(category => { %>
-                <li>
-                    <%= category.name %>
-                </li>
-            <% }); %>
-        </ul>
-    </main>
-
-<%- include('partials/footer') %>
- -->
 <%- include('partials/header') %>
 
     <main class="container">
@@ -28,23 +9,27 @@
         <ul class="categories-list">
             <% categories.forEach(category => { %>
                 <li style="margin-bottom: 10px;">
-                    <!-- 🔗 Requerimiento: El nombre ahora es un enlace dinámico al detalle de la categoría -->
+                    <!-- Enlace dinámico al detalle de la categoría -->
                     <a href="/category/<%= category.category_id %>">
                         <%= category.name %>
                     </a>
                     
-                    <!-- ✏️ Añadido: Enlace discreto para editar al lado del nombre -->
-                    <span style="margin-left: 15px; font-size: 0.9em;">
-                        [<a href="/edit-category/<%= category.category_id %>" style="color: #666; text-decoration: none;">Edit</a>]
-                    </span>
+                    <%# 🔒 Solo visible para el admin %>
+                    <% if (user && user.role_name === 'admin') { %>
+                        <span style="margin-left: 15px; font-size: 0.9em;">
+                            [<a href="/edit-category/<%= category.category_id %>" style="color: #666; text-decoration: none;">Edit</a>]
+                        </span>
+                    <% } %>
                 </li>
             <% }); %>
         </ul>
 
-        <!-- ➕ Añadido: Enlace inferior para crear una nueva categoría -->
-        <p style="margin-top: 25px;">
-            <a href="/new-category">+ Add a new category</a>
-        </p>
+        <%# 🔒 Solo visible para el admin %>
+        <% if (user && user.role_name === 'admin') { %>
+            <p style="margin-top: 25px;">
+                <a href="/new-category">+ Add a new category</a>
+            </p>
+        <% } %>
     </main>
 
 <%- include('partials/footer') %>

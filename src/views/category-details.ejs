@@ -5,6 +5,13 @@
     <% if (category.description) { %>
         <p class="lead"><%= category.description %></p>
     <% } %>
+
+    <%# 🔒 Enlace visible solo para administradores %>
+    <% if (user && user.role_name === 'admin') { %>
+        <p>
+            <a href="/edit-category/<%= category.category_id %>" class="btn">Edit Category</a>
+        </p>
+    <% } %>
     
     <hr>
 
@@ -15,7 +22,7 @@
         <ul class="projects-list">
             <% projects.forEach(project => { %>
                 <li style="margin-bottom: 10px;">
-                    <!-- 🔗 Requerimiento: Link a la página de detalles del proyecto -->
+                    <!-- 🔗 Link a la página de detalles del proyecto -->
                     <a href="/project/<%= project.project_id %>">
                         <strong><%= project.title %></strong>
                     </a>

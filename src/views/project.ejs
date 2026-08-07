@@ -101,7 +101,8 @@
             </a>
         </p>
     </div>
-    
+
+    <% if (user && user.role_name === 'admin') { %>
    <p style="margin-top: 25px;">
         <a href="/edit-project/<%= project.project_id %>" class="btn">
             Edit Project
@@ -114,6 +115,7 @@
             Edit Categories
         </a>
     </p>
+    <% } %>
 
     <!-- 🔙 Botón para regresar -->
     <p style="margin-top: 15px;">

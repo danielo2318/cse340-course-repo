@@ -1,14 +1,3 @@
-/* import express from 'express';
-import { showOrganizationDetailsPage } from './controllers/organizations.js';
-import { showHomePage } from './controllers/index.js';
-import { showOrganizationsPage } from './controllers/organizations.js';
-import { showProjectsPage } from './controllers/projects.js';
-import { showCategoriesPage } from './controllers/categories.js';
-import { testErrorPage } from './controllers/errors.js';
-
-import { showProjectsPage, showProjectDetailsPage } from './controllers/projects.js'; */
-
-
 import express from 'express';
 import { showHomePage } from './controllers/index.js';
 import { showOrganizationsPage,
@@ -42,61 +31,75 @@ import { showUserRegistrationForm,
          processUserRegistrationForm,
          showLoginForm,
          processLoginForm,
-         processLogout
+         processLogout,
+         showDashboard, 
+         requireLogin,
+         requireRole
        } from './controllers/users.js'; 
 const router = express.Router();
 
-router.get('/', showHomePage);
-router.get('/organizations', showOrganizationsPage);
-router.get('/projects', showProjectsPage);
-router.get('/categories', showCategoriesPage);
 
-// error-handling routes
+
+// 1. RUTAS PÚBLICAS Y DE CONSULTA
+
+router.get('/', showHomePage);
+
+// Organizaciones
+router.get('/organizations', showOrganizationsPage);
+router.get('/organization/:id', showOrganizationDetailsPage);
+
+// Proyectos
+router.get('/projects', showProjectsPage);
+router.get('/project/:id', showProjectDetailsPage);
+
+// Categorías
+router.get('/categories', showCategoriesPage);
+router.get('/category/:id', showCategoryDetailsPage);
+
+// Ruta para pruebas de errores
 router.get('/test-error', testErrorPage);
 
-// Route for organization details page
-router.get('/organization/:id', showOrganizationDetailsPage);
-router.get('/project/:id', showProjectDetailsPage);
-// Route for new organization page
-router.get('/new-organization', showNewOrganizationForm);
-//last route 
-router.get('/category/:id', showCategoryDetailsPage);
-// Route to display the edit organization form
-router.get('/edit-organization/:id', showEditOrganizationForm);
-// Route for new project page
-router.get('/new-project', showNewProjectForm);
-
-// Route to handle new organization form submission
-router.post('/new-organization', organizationValidation, processNewOrganizationForm);
-// Route to handle the edit organization form submission
-router.post('/edit-organization/:id', organizationValidation, processEditOrganizationForm);
-// Route to handle new project form submission
-router.post('/new-project', projectValidation, processNewProjectForm);
-// Routes to handle the assign categories to project form
-router.get('/assign-categories/:projectId', showAssignCategoriesForm);
-router.post('/assign-categories/:projectId', processAssignCategoriesForm);
-// Ruta GET para mostrar el formulario de edición
-router.get('/edit-project/:id', showEditProjectForm);
-// Ruta POST para recibir los datos del formulario y actualizar
-router.post('/edit-project/:id', processEditProjectForm);
 
 
 
+// 2. AUTENTICACIÓN Y USUARIOS
 
-// Rutas para Crear Categoría
-router.get('/new-category', showNewCategoryForm);
-router.post('/new-category', processNewCategoryForm);
-
-// Rutas para Editar Categoría
-router.get('/edit-category/:id', showEditCategoryForm);
-router.post('/edit-category/:id', processEditCategoryForm);
-
-// User registration routes
 router.get('/register', showUserRegistrationForm);
 router.post('/register', processUserRegistrationForm);
-// User login routes
+
 router.get('/login', showLoginForm);
 router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
 
+// Dashboard (requiere estar logueado)
+router.get('/dashboard', requireLogin, showDashboard);
+
+
+
+
+// 3. RUTAS DE ADMINISTRACIÓN (SOLO ADMIN)
+
+// --- ORGANIZACIONES ---
+router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);
+router.post('/new-organization', requireRole('admin'), organizationValidation, processNewOrganizationForm);
+
+router.get('/edit-organization/:id', requireRole('admin'), showEditOrganizationForm);
+router.post('/edit-organization/:id', requireRole('admin'), organizationValidation, processEditOrganizationForm);
+
+// --- PROYECTOS ---
+router.get('/new-project', requireRole('admin'), showNewProjectForm);
+router.post('/new-project', requireRole('admin'), projectValidation, processNewProjectForm);
+
+router.get('/edit-project/:id', requireRole('admin'), showEditProjectForm);
+router.post('/edit-project/:id', requireRole('admin'), processEditProjectForm);
+
+router.get('/assign-categories/:projectId', requireRole('admin'), showAssignCategoriesForm);
+router.post('/assign-categories/:projectId', requireRole('admin'), processAssignCategoriesForm);
+
+// --- CATEGORÍAS ---
+router.get('/new-category', requireRole('admin'), showNewCategoryForm);
+router.post('/new-category', requireRole('admin'), processNewCategoryForm);
+
+router.get('/edit-category/:id', requireRole('admin'), showEditCategoryForm);
+router.post('/edit-category/:id', requireRole('admin'), processEditCategoryForm);
 export default router;
