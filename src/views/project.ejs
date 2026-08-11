@@ -1,59 +1,4 @@
-<!-- <%- include('partials/header') %>
 
-<main class="container">
-    <h1><%= project.title %></h1>
-    <p class="lead"><%= project.description %></p>
-    
-    <div class="project-details">
-        <p><strong>Date:</strong> <%= project.date %></p>
-        <p><strong>Location:</strong> <%= project.location %></p>
-        <p><strong>Partner Organization:</strong> 
-            <a href="/organization/<%= project.organization_id %>">
-                <%= project.organization_name %>
-            </a>
-        </p>
-    </div>
-    
-    <p><a href="/projects" class="btn">Back to Upcoming Projects</a></p>
-</main>
-
-<%- include('partials/footer') %> -->
-
-<!-- <%- include('partials/header') %>
-
-<main class="container">
-    <h1><%= project.title %></h1> -->
-
-    <!-- 🔗 REQUERIMIENTO: Mostrar las etiquetas de las categorías del proyecto -->
-    <!-- <% if (categories && categories.length > 0) { %>
-        <div class="project-tags" style="margin-bottom: 20px;">
-            <strong style="margin-right: 5px;">Categories:</strong>
-            <% categories.forEach(cat => { %> -->
-                <!-- Cada tag es un enlace dinámico a su respectiva categoría -->
-                <!-- <a href="/category/<%= cat.category_id %>" style="display: inline-block; background: #e2e8f0; color: #4a5568; padding: 3px 10px; margin-right: 8px; border-radius: 4px; font-size: 0.9rem; text-decoration: none; font-weight: 500;">
-                    #<%= cat.name %>
-                </a>
-            <% }) %>
-        </div>
-    <% } %>
-    
-    <p class="lead"><%= project.description %></p>
-    
-    <div class="project-details"> -->
-        <!-- Convertimos la fecha a un formato legible en caso de que venga como objeto de base de datos -->
-        <!-- <p><strong>Date:</strong> <%= new Date(project.date).toLocaleDateString() %></p>
-        <p><strong>Location:</strong> <%= project.location %></p>
-        <p><strong>Partner Organization:</strong> 
-            <a href="/organization/<%= project.organization_id %>">
-                <%= project.organization_name %>
-            </a>
-        </p>
-    </div>
-    
-    <p><a href="/projects" class="btn">Back to Upcoming Projects</a></p>
-</main>
-
-<%- include('partials/footer') %> -->
 
 <%- include('partials/header') %>
 
@@ -72,6 +17,12 @@
                 <%= messages.error %>
             </div>
         <% } %>
+
+        <% if (locals.messages && messages.info && messages.info.length > 0) { %>
+            <div class="alert alert-info" style="background-color: #d1ecf1; color: #0c5460; padding: 12px; border-radius: 4px; border: 1px solid #bee5eb; font-weight: bold; margin-bottom: 15px;">
+                <%= messages.info %>
+            </div>
+        <% } %>
     </div>
 
     <h1><%= project.title %></h1>
@@ -81,8 +32,7 @@
         <div class="project-tags" style="margin-bottom: 20px;">
             <strong style="margin-right: 5px;">Categories:</strong>
             <% categories.forEach(cat => { %>
-                <!-- Cada tag es un enlace dinámico a su respectiva categoría -->
-                <a href="/category/<%= cat.category_id %>" style="display: inline-block; background: #e2e8f0; color: #4a5568; padding: 3px 10px; margin-right: 8px; border-radius: 4px; font-size: 0.9rem; text-decoration: none; font-weight: 500;">
+                <a href="/category/<%= cat.category_id || cat.id %>" style="display: inline-block; background: #e2e8f0; color: #4a5568; padding: 3px 10px; margin-right: 8px; border-radius: 4px; font-size: 0.9rem; text-decoration: none; font-weight: 500;">
                     #<%= cat.name %>
                 </a>
             <% }) %>
@@ -92,8 +42,7 @@
     <p class="lead"><%= project.description %></p>
     
     <div class="project-details">
-        <!-- Convertimos la fecha a un formato legible en caso de que venga como objeto de base de datos -->
-        <p><strong>Date:</strong> <%= new Date(project.date).toLocaleDateString() %></p>
+        <p><strong>Date:</strong> <%= new Date(project.project_date || project.date).toLocaleDateString() %></p>
         <p><strong>Location:</strong> <%= project.location %></p>
         <p><strong>Partner Organization:</strong> 
             <a href="/organization/<%= project.organization_id %>">
@@ -102,19 +51,45 @@
         </p>
     </div>
 
-    <% if (user && user.role_name === 'admin') { %>
-   <p style="margin-top: 25px;">
-        <a href="/edit-project/<%= project.project_id %>" class="btn">
-            Edit Project
-        </a>
-    </p>
+    <!-- 🤝 Sección de Voluntariado -->
+ 
+<div class="volunteer-section" style="margin-top: 25px; padding: 20px; background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px;">
+    <% if (locals.user) { %>
+        <% if (locals.isVolunteered) { %>
+            <p style="margin-bottom: 12px; font-size: 1.05rem;">
+                <strong>Status:</strong> You are volunteering for this project! 🎉
+            </p>
+            <form action="/project/<%= project.project_id || project.id %>/unvolunteer" method="POST" style="display: inline;">
+                <button type="submit" class="btn" style="background-color: #dc3545; color: white; border: none; cursor: pointer; padding: 8px 16px; border-radius: 4px;">
+                    Remove yourself as volunteer
+                </button>
+            </form>
+        <% } else { %>
+            <form action="/project/<%= project.project_id || project.id %>/volunteer" method="POST">
+                <button type="submit" class="btn" style="background-color: #0d6efd; color: white; border: none; cursor: pointer; padding: 8px 16px; border-radius: 4px;">
+                    Volunteer for this Project
+                </button>
+            </form>
+        <% } %>
+    <% } else { %>
+        <p style="margin: 0; font-style: italic; color: #6c757d;">
+            <a href="/login" style="font-weight: bold; text-decoration: underline;">Log in</a> to volunteer for this project.
+        </p>
+    <% } %>
+</div>
 
-    <!-- 🏷️ Enlace existente para Editar Categorías -->
-    <p style="margin-top: 15px;">
-        <a href="/assign-categories/<%= project.project_id %>" class="btn">
-            Edit Categories
-        </a>
-    </p>
+    <% if (locals.user && user.role_name === 'admin') { %>
+        <p style="margin-top: 25px;">
+            <a href="/edit-project/<%= project.project_id || project.id %>" class="btn">
+                Edit Project
+            </a>
+        </p>
+
+        <p style="margin-top: 15px;">
+            <a href="/assign-categories/<%= project.project_id || project.id %>" class="btn">
+                Edit Categories
+            </a>
+        </p>
     <% } %>
 
     <!-- 🔙 Botón para regresar -->

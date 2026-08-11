@@ -1,61 +1,3 @@
-/* import { getAllProjects } from '../models/projects.js';
-
-
-// Define any controller functions
-const showProjectsPage = async (req, res) => {
-    const projects = await getAllProjects();
-    const title = 'Service Projects';
-
-    res.render('projects', { title, projects });
-};  
-
-// Export any controller functions
-export { showProjectsPage }; */
-
-/* import { getUpcomingProjects, getProjectDetails } from '../models/projects.js';
-
-// 1. Constante para limitar a 5 proyectos
-const NUMBER_OF_UPCOMING_PROJECTS = 5;
-
-// 2. Controlador actualizado para mostrar solo los próximos 5 proyectos
-const showProjectsPage = async (req, res, next) => {
-    try {
-        const projects = await getUpcomingProjects(NUMBER_OF_UPCOMING_PROJECTS);
-        const title = 'Upcoming Service Projects'; // Título actualizado según la rúbrica
-
-        res.render('projects', { title, projects });
-    } catch (error) {
-        next(error); // Pasa el error al manejador global
-    }
-};  
-
-// 3. Nuevo controlador para los detalles de un proyecto individual
-const showProjectDetailsPage = async (req, res, next) => {
-    try {
-        const projectId = req.params.id; // Extrae el ID de la URL (/project/:id)
-        const project = await getProjectDetails(projectId);
-        
-        // Si el proyecto no existe en la base de datos, lanzamos un 404
-        if (!project) {
-            const error = new Error('Service Project Not Found');
-            error.status = 404;
-            throw error;
-        }
-        
-        res.render('project', {
-            title: project.title,
-            project: project
-        });
-    } catch (error) {
-        next(error);
-    }
-};
-
-// 4. Exportamos ambas funciones
-export { showProjectsPage, showProjectDetailsPage }; */
-
-
-
 
 import { body, validationResult } from 'express-validator'; // 👈 Importamos express-validator
 import { 
@@ -66,6 +8,7 @@ import {
 } from '../models/projects.js';
 import { getCategoriesByProject } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
+import { isUserVolunteered } from '../models/volunteers.js';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 
@@ -116,13 +59,22 @@ const showProjectDetailsPage = async (req, res, next) => {
         
         const categories = await getCategoriesByProject(projectId);
         
+        // 🔍 Verificar si el usuario en sesión ya está registrado como voluntario
+        let isVolunteered = false;
+        if (req.session && req.session.user) {
+            const userId = req.session.user.user_id;
+            isVolunteered = await isUserVolunteered(projectId, userId);
+        }
+        
         res.render('project', {
             title: project.title,
             project: project,
             categories: categories,
+            isVolunteered: isVolunteered, // 👈 Enviamos la variable a la vista EJS
             messages: {
                 success: req.flash('success'),
-                error: req.flash('error')
+                error: req.flash('error'),
+                info: req.flash('info')
             }
         });
     } catch (error) {

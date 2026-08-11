@@ -1,8 +1,10 @@
 import bcrypt from 'bcrypt';
-import { createUser,
-         authenticateUser,
-         getAllUsers
-       } from '../models/users.js';
+import { 
+    createUser,
+    authenticateUser,
+    getAllUsers
+} from '../models/users.js';
+import { getVolunteeredProjectsByUser } from '../models/volunteers.js';
 
 const showUserRegistrationForm = (req, res) => {
     res.render('register', { title: 'Register' });
@@ -17,7 +19,7 @@ const processUserRegistrationForm = async (req, res) => {
         const passwordHash = await bcrypt.hash(password, salt);
 
         // Create the user in the database
-        const userId = await createUser(name, email, passwordHash);
+        await createUser(name, email, passwordHash);
 
         // Redirect to the home page after successful registration
         req.flash('success', 'Registration successful! Please log in.');
@@ -68,7 +70,6 @@ const processLogout = async (req, res) => {
     res.redirect('/login');
 };
 
-
 const requireLogin = (req, res, next) => {
     if (!req.session || !req.session.user) {
         req.flash('error', 'You must be logged in to access that page.');
@@ -76,17 +77,6 @@ const requireLogin = (req, res, next) => {
     }
     next();
 };
-
-
-const showDashboard = (req, res) => {
-    const user = req.session.user;
-    res.render('dashboard', { 
-        title: 'Dashboard',
-        name: user.name,
-        email: user.email
-    });
-};
-
 
 /**
  * Factory para verificar el rol del usuario en rutas protegidas
@@ -122,13 +112,31 @@ const showUsersPage = async (req, res, next) => {
     }
 };
 
-export { showUserRegistrationForm,
-         processUserRegistrationForm,
-         showLoginForm,
-         processLoginForm,
-         processLogout,
-         requireLogin,
-         showDashboard,
-         requireRole,
-         showUsersPage
-        };
+// Función de Dashboard unificada (asíncrona con carga de proyectos voluntariados)
+const showDashboard = async (req, res, next) => {
+    try {
+        const userId = req.session.user.user_id;
+        const volunteeredProjects = await getVolunteeredProjectsByUser(userId);
+
+        res.render('dashboard', {
+            title: 'Dashboard',
+            name: req.session.user.name,
+            email: req.session.user.email,
+            volunteeredProjects
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export { 
+    showUserRegistrationForm,
+    processUserRegistrationForm,
+    showLoginForm,
+    processLoginForm,
+    processLogout,
+    requireLogin,
+    showDashboard,
+    requireRole,
+    showUsersPage
+};
